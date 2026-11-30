@@ -123,14 +123,14 @@ export class LoginComponent implements OnInit {
           console.log("onLogin() >> data >>> " + JSON.stringify(data));
           // Primero se guarda el token y luego se decodifica en UTF-8 (atob rompe tildes y ñ)
           this.tokenService.setToken(data.token);
-          const payload = this.tokenService.getPayload();
+          const payload = this.tokenService.getPayload() ?? {};
           console.log("onLogin() >> payload >>> " + JSON.stringify(payload));
 
-          this.tokenService.setUserName(payload.login);
-          this.tokenService.setUserNameComplete(payload.nombreCompleto)
-          this.tokenService.setAuthorities(payload.roles);
-          this.tokenService.setUserId(payload.idUsuario);
-          this.tokenService.setOpciones(payload.opciones);
+          this.tokenService.setUserName(payload.login ?? payload.sub ?? '');
+          this.tokenService.setUserNameComplete(payload.nombreCompleto ?? '');
+          this.tokenService.setAuthorities(Array.isArray(payload.roles) ? payload.roles : []);
+          this.tokenService.setUserId(payload.idUsuario ?? '');
+          this.tokenService.setOpciones(Array.isArray(payload.opciones) ? payload.opciones : []);
 
           this.roles = this.tokenService.getAuthorities();
           this.cargarPerfil();
@@ -152,24 +152,28 @@ export class LoginComponent implements OnInit {
           this.cargando = false;
           window.location.reload();
       },
-      (err:any) => {
+      (err: any) => {
           this.cargando = false;
           this.isLogged = false;
           this.errMsj = err.message;
           console.log(err);
-          if (err.status == 401){
-    
+          if (err.status === 401 || err.status === 403 || err.status === 400) {
               Swal.fire({
                 icon: 'error',
-                title: 'Error',
-                text: "Usuario no Autorizado",
-              })
-
+                title: 'Credenciales inválidas',
+                text: err.error?.mensaje || err.error?.message || 'Usuario no autorizado o contraseña incorrecta.',
+              });
+          } else if (err.status === 0) {
+              Swal.fire({
+                icon: 'warning',
+                title: 'El servidor está despertando',
+                text: 'No hubo respuesta a tiempo. Si el backend está en Render gratuito, espera 30 segundos y vuelve a intentar.',
+              });
           } else {
               Swal.fire({
                 icon: 'error',
                 title: 'Error de conexión',
-                text: 'No se pudo conectar con el servidor. Intenta nuevamente.',
+                text: err.error?.mensaje || err.error?.message || `No se pudo conectar con el servidor (código ${err.status}).`,
               });
           }
       }
