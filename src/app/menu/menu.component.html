@@ -21,6 +21,22 @@
       <!-- Menús: solo aparecen si hay sesión y el grupo tiene al menos una opción -->
       <ul class="navbar-nav me-auto gap-lg-1">
 
+        <li class="nav-item">
+          <a class="nav-link app-link" routerLink="/crudAtencionMedica" routerLinkActive="active">
+            <i class="fas fa-notes-medical"></i> Atención Médica
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link app-link" routerLink="/consultaAtencionMedica" routerLinkActive="active">
+            <i class="fas fa-search"></i> Consulta Atención
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link app-link" routerLink="/reporteAtencionMedica" routerLinkActive="active">
+            <i class="fas fa-chart-bar"></i> Gráficos Atención
+          </a>
+        </li>
+
         <ng-container *ngIf="isLogged">
           <li class="nav-item dropdown" *ngFor="let g of grupos">
             <a class="nav-link app-link dropdown-toggle"

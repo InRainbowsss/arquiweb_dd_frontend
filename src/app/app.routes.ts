@@ -14,6 +14,9 @@ import { CrudProveedor } from './components/crud-proveedor/crud-proveedor';
 import { TransaccionCompras } from './components/transaccion-compras/transaccion-compras';
 import { ReporteProveedorTabla } from './components/reporte-proveedor-tabla/reporte-proveedor-tabla';
 import { ReporteProveedor } from './components/reporte-proveedor/reporte-proveedor';
+import { CrudAtencionMedica } from './components/crud-atencion-medica/crud-atencion-medica';
+import { ConsultaAtencionMedica } from './components/consulta-atencion-medica/consulta-atencion-medica';
+import { ReporteAtencionMedica } from './components/reporte-atencion-medica/reporte-atencion-medica';
 
 
 export const routes: Routes = [
@@ -46,6 +49,9 @@ export const routes: Routes = [
 
     //CRUD
     { path: 'crudProveedor', component: CrudProveedor },
+    { path: 'crudAtencionMedica', component: CrudAtencionMedica },
+    { path: 'consultaAtencionMedica', component: ConsultaAtencionMedica },
+    { path: 'reporteAtencionMedica', component: ReporteAtencionMedica },
 
     //Transacciones
     { path: 'transaccionCompras', component: TransaccionCompras },

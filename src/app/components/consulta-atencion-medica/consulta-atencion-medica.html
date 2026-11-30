@@ -1,0 +1,91 @@
+<app-menu></app-menu>
+<div class="container">
+  <mat-toolbar color="primary">
+    <mat-icon aria-hidden="true" style="margin-right: 8px;">manage_search</mat-icon>
+    <span role="heading" aria-level="1">Consulta de Atención Médica (2 Campos)</span>
+  </mat-toolbar>
+
+  <form [formGroup]="forms" class="form-grid" autocomplete="off" (ngSubmit)="filtrar()" style="margin-top: 20px;">
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Diagnóstico</mat-label>
+      <input matInput formControlName="diagnostico" placeholder="Ej. Cefalea, Gripe..." maxlength="100" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="w-100">
+      <mat-label>Tipo de Diagnóstico</mat-label>
+      <mat-select formControlName="tipoDiagnostico">
+        <mat-option [value]="-1">[Todos]</mat-option>
+        @for (tipo of lstTiposDiagnostico(); track tipo.idDataCatalogo) {
+          <mat-option [value]="tipo.idDataCatalogo">{{ tipo.descripcion }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="grid-full form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>search</mat-icon>
+        <span>Consultar</span>
+      </button>
+      <button mat-stroked-button type="button" (click)="limpiar()">
+        <mat-icon>clear_all</mat-icon>
+        <span>Limpiar</span>
+      </button>
+    </div>
+
+  </form>
+
+  @if (cargando()) {
+    <mat-progress-bar mode="indeterminate" style="margin-top: 20px;"></mat-progress-bar>
+  }
+
+  <table mat-table matSort [dataSource]="dataSource" class="mat-elevation-z8 table" style="margin-top: 20px;">
+
+    <ng-container matColumnDef="idAtencion">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.idAtencion }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="paciente">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Paciente </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.citaMedica?.paciente?.nombreCompleto }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaCita">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Fecha Cita </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.citaMedica?.fechaCita }} {{ aux.citaMedica?.horaCita }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tipoDiagnostico">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Tipo Diagnóstico </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.tipoDiagnostico?.descripcion }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="diagnostico">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Diagnóstico </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.diagnostico || '—' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="tratamiento">
+      <th mat-header-cell *matHeaderCellDef> Tratamiento </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.tratamiento || '—' }} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="estado">
+      <th mat-header-cell *matHeaderCellDef mat-sort-header> Estado </th>
+      <td mat-cell *matCellDef="let aux"> {{ aux.estado === '1' ? 'Activo' : 'Inactivo' }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" [attr.colspan]="displayedColumns.length">No se encontraron atenciones médicas</td>
+    </tr>
+
+  </table>
+
+  <mat-paginator [pageSizeOptions]="[5, 10, 25]" [pageSize]="10" showFirstLastButtons
+                 aria-label="Paginación de consulta de atenciones médicas">
+  </mat-paginator>
+</div>

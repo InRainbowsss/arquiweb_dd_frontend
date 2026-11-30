@@ -1,0 +1,65 @@
+<app-menu></app-menu>
+<div class="container">
+
+  <mat-toolbar color="primary">
+    <span style="display: flex; align-items: center; gap: 10px;">
+      <span>📊</span>
+      Reporte Gráfico de Atenciones Médicas
+    </span>
+  </mat-toolbar>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-icon">🩺</span>
+            Atenciones por Tipo de Diagnóstico
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart [data]="barTipoData" [options]="barOptions" [type]="'bar'"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-icon">🔄</span>
+            Distribución por Estado
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container-pie">
+            <canvas baseChart [data]="pieEstadoData" [options]="pieOptions" [type]="'pie'"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-12">
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-icon">👨‍⚕️</span>
+            Atenciones por Doctor
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart [data]="barDoctorData" [options]="horizontalBarOptions" [type]="'bar'"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+
+</div>

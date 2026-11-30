@@ -1,6 +1,6 @@
 export class AppSettings {
 
-    public static API_ENDPOINT='http://localhost:8091/api';
+    public static API_ENDPOINT = 'https://arquiweb-dd.onrender.com/api';
 
     
 
