@@ -7,6 +7,17 @@ import { BaseChartDirective } from 'ng2-charts';
 import { MenuComponent } from '../../menu/menu.component';
 import { AtencionMedicaService } from '../../services/atencion-medica-service';
 
+const PALETTE = [
+  '#0ea5e9',
+  '#6366f1',
+  '#10b981',
+  '#f59e0b',
+  '#f43f5e',
+  '#8b5cf6',
+  '#06b6d4',
+  '#ec4899',
+];
+
 @Component({
   selector: 'app-reporte-atencion-medica',
   standalone: true,
@@ -19,51 +30,89 @@ export class ReporteAtencionMedica implements OnInit, AfterViewInit {
 
   @ViewChildren(BaseChartDirective) charts!: QueryList<BaseChartDirective>;
 
+  totalAtenciones = 0;
+  totalTipos = 0;
+  totalDoctores = 0;
+  porcentajeActivas = 0;
+
   barTipoData: ChartConfiguration<'bar'>['data'] = {
     labels: [],
     datasets: [
       {
         data: [],
-        label: 'Atenciones por Tipo de Diagnóstico',
-        backgroundColor: 'rgba(54, 162, 235, 0.7)',
-        borderColor: 'rgba(54, 162, 235, 1)',
-        borderWidth: 1,
+        label: 'Atenciones',
+        backgroundColor: PALETTE,
+        borderRadius: 8,
+        borderSkipped: false,
+        barPercentage: 0.62,
       },
     ],
   };
 
   barOptions: ChartOptions<'bar'> = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
     plugins: {
-      legend: { position: 'top', labels: { font: { size: 13 } } },
-      title: { display: true, text: 'Atenciones por Tipo de Diagnóstico', font: { size: 16, weight: 'bold' } },
+      legend: { display: false },
+      title: { display: false },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        padding: 12,
+        cornerRadius: 10,
+      },
     },
     scales: {
-      y: { beginAtZero: true, ticks: { stepSize: 1 } },
+      x: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { color: '#475569', font: { size: 12 } },
+      },
+      y: {
+        beginAtZero: true,
+        border: { display: false },
+        grid: { color: '#f1f5f9' },
+        ticks: { stepSize: 1, color: '#64748b', font: { size: 12 } },
+      },
     },
   };
 
-  pieEstadoData: ChartConfiguration<'pie'>['data'] = {
+  pieEstadoData: ChartConfiguration<'doughnut'>['data'] = {
     labels: [],
     datasets: [
       {
         data: [],
-        label: 'Atenciones por Estado',
-        backgroundColor: ['rgba(75, 192, 192, 0.8)', 'rgba(255, 99, 132, 0.8)'],
-        borderColor: ['rgba(75, 192, 192, 1)', 'rgba(255, 99, 132, 1)'],
-        borderWidth: 2,
+        label: 'Atenciones',
+        backgroundColor: ['#10b981', '#f43f5e', '#f59e0b', '#6366f1'],
+        borderColor: '#ffffff',
+        borderWidth: 3,
+        hoverOffset: 8,
       },
     ],
   };
 
-  pieOptions: ChartOptions<'pie'> = {
+  pieOptions: ChartOptions<'doughnut'> = {
     responsive: true,
-    maintainAspectRatio: true,
-    aspectRatio: 1,
+    maintainAspectRatio: false,
+    cutout: '62%',
     plugins: {
-      legend: { position: 'top', labels: { font: { size: 13 } } },
-      title: { display: true, text: 'Distribución por Estado', font: { size: 16, weight: 'bold' } },
+      legend: {
+        position: 'bottom',
+        labels: {
+          usePointStyle: true,
+          pointStyle: 'circle',
+          padding: 18,
+          color: '#334155',
+          font: { size: 13, weight: 500 },
+        },
+      },
+      title: { display: false },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        padding: 12,
+        cornerRadius: 10,
+      },
     },
   };
 
@@ -72,24 +121,41 @@ export class ReporteAtencionMedica implements OnInit, AfterViewInit {
     datasets: [
       {
         data: [],
-        label: 'Atenciones por Doctor',
-        backgroundColor: 'rgba(153, 102, 255, 0.7)',
-        borderColor: 'rgba(153, 102, 255, 1)',
-        borderWidth: 1,
+        label: 'Atenciones',
+        backgroundColor: 'rgba(99, 102, 241, 0.85)',
+        hoverBackgroundColor: '#4f46e5',
+        borderRadius: 8,
+        borderSkipped: false,
+        barPercentage: 0.62,
       },
     ],
   };
 
   horizontalBarOptions: ChartOptions<'bar'> = {
     responsive: true,
-    maintainAspectRatio: true,
+    maintainAspectRatio: false,
     indexAxis: 'y',
     plugins: {
-      legend: { position: 'top', labels: { font: { size: 13 } } },
-      title: { display: true, text: 'Atenciones por Doctor', font: { size: 16, weight: 'bold' } },
+      legend: { display: false },
+      title: { display: false },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        padding: 12,
+        cornerRadius: 10,
+      },
     },
     scales: {
-      x: { beginAtZero: true, ticks: { stepSize: 1 } },
+      x: {
+        beginAtZero: true,
+        border: { display: false },
+        grid: { color: '#f1f5f9' },
+        ticks: { stepSize: 1, color: '#64748b', font: { size: 12 } },
+      },
+      y: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { color: '#334155', font: { size: 12, weight: 500 } },
+      },
     },
   };
 
@@ -113,6 +179,7 @@ export class ReporteAtencionMedica implements OnInit, AfterViewInit {
         if (data?.length) {
           this.barTipoData.labels = data.map((item) => item.etiqueta);
           this.barTipoData.datasets[0].data = data.map((item) => item.cantidad);
+          this.totalTipos = data.length;
           setTimeout(() => this.updateCharts(), 100);
         }
       },
@@ -125,6 +192,11 @@ export class ReporteAtencionMedica implements OnInit, AfterViewInit {
         if (data?.length) {
           this.pieEstadoData.labels = data.map((item) => item.etiqueta);
           this.pieEstadoData.datasets[0].data = data.map((item) => item.cantidad);
+          this.totalAtenciones = data.reduce((acc, item) => acc + (Number(item.cantidad) || 0), 0);
+          const activas = data
+            .filter((item) => item.etiqueta?.toLowerCase().includes('activ'))
+            .reduce((acc, item) => acc + (Number(item.cantidad) || 0), 0);
+          this.porcentajeActivas = this.totalAtenciones > 0 ? Math.round((activas / this.totalAtenciones) * 100) : 0;
           setTimeout(() => this.updateCharts(), 100);
         }
       },
@@ -137,6 +209,7 @@ export class ReporteAtencionMedica implements OnInit, AfterViewInit {
         if (data?.length) {
           this.barDoctorData.labels = data.map((item) => item.etiqueta);
           this.barDoctorData.datasets[0].data = data.map((item) => item.cantidad);
+          this.totalDoctores = data.length;
           setTimeout(() => this.updateCharts(), 100);
         }
       },

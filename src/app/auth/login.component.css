@@ -1,17 +1,19 @@
 .login-wrap {
   display: flex;
   justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 110px);
   padding: 1.5rem 1rem 3rem;
 }
 
 .login-card {
   width: 100%;
   max-width: 420px;
-  padding: 2.2rem 2rem;
-  border-radius: 20px;
+  padding: 2.4rem 2.1rem;
+  border-radius: 22px;
   background: #fff;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.15);
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.14);
 }
 
 .login-icon {

@@ -1,8 +1,8 @@
-<nav class="navbar navbar-expand-lg navbar-dark app-navbar mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark app-navbar mb-4" aria-label="Navegación principal">
   <div class="container-fluid px-3 px-lg-4">
 
     <a class="navbar-brand app-brand" routerLink="/catalogoProducto">
-      <span class="brand-logo"><i class="fas fa-cube"></i></span>
+      <span class="brand-logo" aria-hidden="true"><i class="fas fa-cube"></i></span>
       <span class="brand-text">UPC</span>
     </a>
 
@@ -22,18 +22,18 @@
       <ul class="navbar-nav me-auto gap-lg-1">
 
         <li class="nav-item">
-          <a class="nav-link app-link" routerLink="/crudAtencionMedica" routerLinkActive="active">
-            <i class="fas fa-notes-medical"></i> Atención Médica
+          <a class="nav-link app-link" routerLink="/crudAtencionMedica" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="fas fa-notes-medical" aria-hidden="true"></i> Atención Médica
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link app-link" routerLink="/consultaAtencionMedica" routerLinkActive="active">
-            <i class="fas fa-search"></i> Consulta Atención
+          <a class="nav-link app-link" routerLink="/consultaAtencionMedica" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="fas fa-search" aria-hidden="true"></i> Consulta Atención
           </a>
         </li>
         <li class="nav-item">
-          <a class="nav-link app-link" routerLink="/reporteAtencionMedica" routerLinkActive="active">
-            <i class="fas fa-chart-bar"></i> Gráficos Atención
+          <a class="nav-link app-link" routerLink="/reporteAtencionMedica" routerLinkActive="active" ariaCurrentWhenActive="page">
+            <i class="fas fa-chart-bar" aria-hidden="true"></i> Gráficos Atención
           </a>
         </li>
 

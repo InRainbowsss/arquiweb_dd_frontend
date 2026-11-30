@@ -1,7 +1,11 @@
 /* ===== Barra principal ===== */
 .app-navbar {
-  background: linear-gradient(90deg, #0f172a 0%, #1e293b 55%, #1d3a5f 100%);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 41, 59, 0.97) 55%, rgba(29, 58, 95, 0.97) 100%);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.18);
   border-bottom: 3px solid #38bdf8;
   padding-top: 0.6rem;
   padding-bottom: 0.6rem;
@@ -59,13 +63,13 @@
 
 /* ===== Menús desplegables ===== */
 .app-dropdown {
-  min-width: 15rem;
-  margin-top: 0.4rem;
+  min-width: 15.5rem;
+  margin-top: 0.5rem;
   padding: 0.5rem;
-  border: 0;
-  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
   background: #fff;
-  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.16);
   animation: menuIn 0.15s ease-out;
 }
 
