@@ -1,108 +1,117 @@
 <app-menu></app-menu>
 <div class="container">
 
-    <mat-toolbar color="primary">
-        <span style="display: flex; align-items: center; gap: 10px;">
-            <span>📊</span>
-            Dashboard de Proveedores
-        </span>
-    </mat-toolbar>
+  <mat-toolbar color="primary">
+    <span class="toolbar-title">
+      <i class="fas fa-chart-line"></i>
+      Dashboard de Proveedores
+    </span>
+  </mat-toolbar>
 
-    <!-- GRÁFICO 1 -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <mat-card class="chart-card">
-                <mat-card-header>
-                    <mat-card-title>
-                        <span class="card-icon">🌍</span>
-                        Proveedores por País
-                    </mat-card-title>
-                </mat-card-header>
-                <mat-card-content>
-                    <div class="chart-container">
-                        <canvas
-                            baseChart
-                            [data]="barPaisData"
-                            [options]="barOptions"
-                            [type]="'bar'">
-                        </canvas>
-                    </div>
-                </mat-card-content>
-            </mat-card>
-        </div>
+  <!-- Resumen KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-sky"><i class="fas fa-truck"></i></div>
+      <div>
+        <div class="kpi-label">Total proveedores</div>
+        <div class="kpi-value">{{ totalProveedores }}</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-emerald"><i class="fas fa-check-circle"></i></div>
+      <div>
+        <div class="kpi-label">Proveedores activos</div>
+        <div class="kpi-value">{{ porcentajeActivos }}%</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-indigo"><i class="fas fa-globe-americas"></i></div>
+      <div>
+        <div class="kpi-label">Países</div>
+        <div class="kpi-value">{{ totalPaises }}</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-amber"><i class="fas fa-tags"></i></div>
+      <div>
+        <div class="kpi-label">Tipos de proveedor</div>
+        <div class="kpi-value">{{ totalTipos }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 1: País + Estado -->
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <mat-card class="chart-card h-100">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-badge badge-sky"><i class="fas fa-globe-americas"></i></span>
+            Proveedores por País
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart [data]="barPaisData" [options]="barOptions" [type]="'bar'"
+                    role="img" aria-label="Gráfico de barras de proveedores por país"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
     </div>
 
-    <!-- GRÁFICO 2 -->
-
-    <div class="row mt-4">
-        <div class="col-12">
-        <mat-card class="chart-card">
-            <mat-card-header>
-                <mat-card-title>
-                    <span class="card-icon">🔄</span>
-                    Distribución por Estado
-                </mat-card-title>
-            </mat-card-header>
-            <mat-card-content>
-                <div class="chart-container-pie">
-                    <canvas
-                        baseChart
-                        [data]="pieEstadoData"
-                        [options]="pieOptions"
-                        [type]="'pie'">
-                    </canvas>
-                </div>
-            </mat-card-content>
-        </mat-card>
+    <div class="col-12 col-lg-5">
+      <mat-card class="chart-card h-100">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-badge badge-emerald"><i class="fas fa-chart-pie"></i></span>
+            Distribución por Estado
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container-pie">
+            <canvas baseChart [data]="pieEstadoData" [options]="pieOptions" [type]="'doughnut'"
+                    role="img" aria-label="Gráfico circular de distribución de proveedores por estado"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
     </div>
-</div>
+  </div>
 
-    <!-- GRÁFICO 3 -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <mat-card class="chart-card">
-                <mat-card-header>
-                    <mat-card-title>
-                        <span class="card-icon">📈</span>
-                        Registros por Mes
-                    </mat-card-title>
-                </mat-card-header>
-                <mat-card-content>
-                    <div class="chart-container">
-                        <canvas
-                            baseChart
-                            [data]="lineMesData"
-                            [options]="lineOptions"
-                            [type]="'line'">
-                        </canvas>
-                    </div>
-                </mat-card-content>
-            </mat-card>
-        </div>
+  <!-- Fila 2: Registros por Mes + Cantidad por Tipo -->
+  <div class="row g-4 mt-1">
+    <div class="col-12 col-lg-7">
+      <mat-card class="chart-card h-100">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-badge badge-cyan"><i class="fas fa-chart-area"></i></span>
+            Registros por Mes
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart [data]="lineMesData" [options]="lineOptions" [type]="'line'"
+                    role="img" aria-label="Gráfico de líneas de registros de proveedores por mes"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
     </div>
 
-    <!-- GRÁFICO 4 -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <mat-card class="chart-card">
-                <mat-card-header>
-                    <mat-card-title>
-                        <span class="card-icon">📋</span>
-                        Cantidad por Tipo
-                    </mat-card-title>
-                </mat-card-header>
-                <mat-card-content>
-                    <div class="chart-container">
-                        <canvas
-                            baseChart
-                            [data]="barTipoData"
-                            [options]="horizontalBarOptions"
-                            [type]="'bar'">
-                        </canvas>
-                    </div>
-                </mat-card-content>
-            </mat-card>
-        </div>
+    <div class="col-12 col-lg-5">
+      <mat-card class="chart-card h-100">
+        <mat-card-header>
+          <mat-card-title>
+            <span class="card-badge badge-indigo"><i class="fas fa-layer-group"></i></span>
+            Cantidad por Tipo
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-container">
+            <canvas baseChart [data]="barTipoData" [options]="horizontalBarOptions" [type]="'bar'"
+                    role="img" aria-label="Gráfico de barras horizontales de proveedores por tipo"></canvas>
+          </div>
+        </mat-card-content>
+      </mat-card>
     </div>
+  </div>
 
 </div>

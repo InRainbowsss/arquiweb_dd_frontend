@@ -2,60 +2,95 @@
 <div class="container">
 
   <mat-toolbar color="primary">
-    <span style="display: flex; align-items: center; gap: 10px;">
-      <span>📊</span>
+    <span class="toolbar-title">
+      <i class="fas fa-chart-pie"></i>
       Reporte Gráfico de Atenciones Médicas
     </span>
   </mat-toolbar>
 
-  <div class="row mt-4">
-    <div class="col-12">
-      <mat-card class="chart-card">
+  <!-- Resumen KPI -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-sky"><i class="fas fa-notes-medical"></i></div>
+      <div>
+        <div class="kpi-label">Total atenciones</div>
+        <div class="kpi-value">{{ totalAtenciones }}</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-emerald"><i class="fas fa-check-circle"></i></div>
+      <div>
+        <div class="kpi-label">Atenciones activas</div>
+        <div class="kpi-value">{{ porcentajeActivas }}%</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-indigo"><i class="fas fa-stethoscope"></i></div>
+      <div>
+        <div class="kpi-label">Tipos de diagnóstico</div>
+        <div class="kpi-value">{{ totalTipos }}</div>
+      </div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon kpi-amber"><i class="fas fa-user-md"></i></div>
+      <div>
+        <div class="kpi-label">Doctores registrados</div>
+        <div class="kpi-value">{{ totalDoctores }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fila 1: Diagnóstico + Estado -->
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <mat-card class="chart-card h-100">
         <mat-card-header>
           <mat-card-title>
-            <span class="card-icon">🩺</span>
+            <span class="card-badge badge-sky"><i class="fas fa-stethoscope"></i></span>
             Atenciones por Tipo de Diagnóstico
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div class="chart-container">
-            <canvas baseChart [data]="barTipoData" [options]="barOptions" [type]="'bar'"></canvas>
+            <canvas baseChart [data]="barTipoData" [options]="barOptions" [type]="'bar'"
+                    role="img" aria-label="Gráfico de barras de atenciones por tipo de diagnóstico"></canvas>
           </div>
         </mat-card-content>
       </mat-card>
     </div>
-  </div>
 
-  <div class="row mt-4">
-    <div class="col-12">
-      <mat-card class="chart-card">
+    <div class="col-12 col-lg-5">
+      <mat-card class="chart-card h-100">
         <mat-card-header>
           <mat-card-title>
-            <span class="card-icon">🔄</span>
+            <span class="card-badge badge-emerald"><i class="fas fa-chart-pie"></i></span>
             Distribución por Estado
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
           <div class="chart-container-pie">
-            <canvas baseChart [data]="pieEstadoData" [options]="pieOptions" [type]="'pie'"></canvas>
+            <canvas baseChart [data]="pieEstadoData" [options]="pieOptions" [type]="'doughnut'"
+                    role="img" aria-label="Gráfico circular de distribución de atenciones por estado"></canvas>
           </div>
         </mat-card-content>
       </mat-card>
     </div>
   </div>
 
-  <div class="row mt-4">
+  <!-- Fila 2: Atenciones por Doctor -->
+  <div class="row g-4 mt-1">
     <div class="col-12">
       <mat-card class="chart-card">
         <mat-card-header>
           <mat-card-title>
-            <span class="card-icon">👨‍⚕️</span>
+            <span class="card-badge badge-indigo"><i class="fas fa-user-md"></i></span>
             Atenciones por Doctor
           </mat-card-title>
         </mat-card-header>
         <mat-card-content>
-          <div class="chart-container">
-            <canvas baseChart [data]="barDoctorData" [options]="horizontalBarOptions" [type]="'bar'"></canvas>
+          <div class="chart-container chart-container-tall">
+            <canvas baseChart [data]="barDoctorData" [options]="horizontalBarOptions" [type]="'bar'"
+                    role="img" aria-label="Gráfico de barras horizontales de atenciones por doctor"></canvas>
           </div>
         </mat-card-content>
       </mat-card>
