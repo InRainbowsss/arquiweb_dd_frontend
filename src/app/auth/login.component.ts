@@ -165,6 +165,12 @@ export class LoginComponent implements OnInit {
                 text: "Usuario no Autorizado",
               })
 
+          } else {
+              Swal.fire({
+                icon: 'error',
+                title: 'Error de conexión',
+                text: 'No se pudo conectar con el servidor. Intenta nuevamente.',
+              });
           }
       }
     );
